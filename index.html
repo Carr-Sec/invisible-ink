@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invisible Ink // find hidden instructions before your AI reads them</title>
+<meta name="description" content="Paste an email, document or web page before you hand it to ChatGPT, Claude or Gemini. Invisible Ink shows hidden text and instructions aimed at your AI. Runs entirely in your browser.">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Crect x='-60' y='-60' width='120' height='120' fill='%23000'/%3E%3Cpolygon points='-24,-44 24,-44 46,0 24,44 -24,44 -46,0' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="-60 -60 120 120" aria-hidden="true"><polygon points="-24,-44 24,-44 46,0 24,44 -24,44 -46,0" fill="none" stroke="currentColor" stroke-width="8"/><rect x="-47" y="-4" width="94" height="8" fill="#000"/></svg><b>INVISIBLE INK</b><span>// by Carr.Sec</span></div>
+  <a class="gh" href="https://github.com/Carr-Sec/invisible-ink">source code</a>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>See what your AI sees before it reads it.</h1>
+    <p>Emails, documents and web pages can hide text you can't see: white-on-white words, tiny fonts, invisible characters. Your AI reads all of it. Paste something in before you ask an AI to summarize it, reply to it or act on it.</p>
+  </section>
+
+  <section class="input">
+    <div class="paste" id="paste" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Paste an email, document or web page here" data-ph="Paste here (Ctrl+V). Copy straight from your email or the web page so the hidden parts come along."></div>
+    <div class="row">
+      <label class="btn"><input type="file" id="file" accept=".eml,.html,.htm,.txt,.md,message/rfc822,text/html,text/plain" hidden>Open a file (.eml, .html, .txt)</label>
+      <button class="btn" id="demo">Try an example</button>
+      <button class="btn" id="clear">Clear</button>
+    </div>
+    <p class="promise"><b>Nothing you paste leaves this page.</b> There are no uploads and no tracking, and remote images and tracking pixels in what you paste are blocked while it's checked.</p>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="verdict" id="verdict"><span class="lvl"></span><p></p></div>
+    <ul class="findings" id="findings"></ul>
+    <div class="cols">
+      <div>
+        <h2>What your AI would read</h2>
+        <p class="sub">Hidden parts are shown <mark>like this</mark>. You can't see them in the original, but an AI does.</p>
+        <div class="airead" id="airead"></div>
+      </div>
+      <div>
+        <h2>Clean copy</h2>
+        <p class="sub">Only the text you can actually see, with invisible characters removed. Give your AI this instead.</p>
+        <textarea id="clean" readonly></textarea>
+        <button class="btn primary" id="copy">Copy clean text</button>
+      </div>
+    </div>
+  </section>
+  <iframe id="sandbox" title="Hidden check frame" sandbox="allow-same-origin" aria-hidden="true" tabindex="-1"></iframe>
+</main>
+
+<footer class="foot">Open source (MIT). Made by <a href="https://carrsec.pages.dev">Carr.Sec</a>. This catches the common tricks, not every possible one. When an AI is about to send, buy or delete something for you, read what it's doing first.</footer>
+
+<script src="lib/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
